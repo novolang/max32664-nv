@@ -274,8 +274,7 @@ pub fn mfio_in_of<G: GpioOut>(gpio: G, w: DeviceWiring) -> Bool [hw]
 
 // The level of MFIO, or -1 for a wiring with no MFIO pin.
 pub fn mfio_level_of<G: GpioOut>(gpio: G, w: DeviceWiring) -> Int [hw]
-    let Some(pin) = w.irq else return -1
-    gpio.get(pin)
+    dev_bus.wiring_irq_level(gpio, w)
 
 // ── Commands ─────────────────────────────────────────────────────────
 

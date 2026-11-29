@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2 — 2026-11-29
+
+The package asks for devices-nv ^0.4.1, which holds the interrupt-level read that the package wrote for itself.
+
+### Changed
+
+- `mfio_level_of` reads the line with `dev_bus.wiring_irq_level`.  No signature and no answer changed.
+- `count24` and `word16` keep their bodies: `bytes.read_u24_be` and `bytes.read_u16_be` over a `DevBytes` make the image of `examples/hr_reader.nv` 116 bytes larger on nrf52840-dk and on nrf54lm20-dk and 12 larger on nrf52-qemu than the two helpers do.  `Max32664Port` has no `read_regs` and `write_reg`, so `RegPort` does not apply.
+- Image size of `examples/hr_reader.nv`, flash total, before and after: 17,060 bytes on nrf52840-dk, 18,524 on nrf54lm20-dk and 9,828 on nrf52-qemu, equal in each.
+
 ## 0.1.1 — 2026-11-23
 
 The package asks for embedded-hal-nv ^0.4.0 (was ^0.3.2) and devices-nv ^0.4.0 (was ^0.3.3), the minor of both trait packages that the other drivers and the board packages ask for, so one version of each serves a program that takes this package beside any of them.  Under the older ranges, a program that named this package and a driver on 0.4 stopped with "no version of 'embedded-hal-nv' satisfies every requirement".
