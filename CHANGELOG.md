@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 — 2026-11-30
+
+### Changed
+
+- `count24`, `word16` and `bootloader_page_size` read through `bytes.read_u24_be` and `bytes.read_u16_be` in place of shifting and or-ing the bytes; `count24` and `word16` keep their public names and signatures. No signature and no answer changed. The package needs novo 0.26.7 or later, whose readers over a `DevBytes` link smaller than the shifts: the image of `examples/hr_reader.nv`, flash total, before and after, is 17,060 and 17,044 bytes on nrf52840-dk, 18,524 and 18,508 on nrf54lm20-dk and 9,828 and 9,828 on nrf52-qemu.
+
 ## 0.1.2 — 2026-11-29
 
 The package asks for devices-nv ^0.4.1, which holds the interrupt-level read that the package wrote for itself.

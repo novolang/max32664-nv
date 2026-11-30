@@ -402,7 +402,7 @@ pub fn bootloader_page_size<P: Max32664Port>(p: P) -> ?Int [hw]
     var b: DevBytes = Vec.new()
     if not read_cmd(p, FAM_BL_INFO, 0x01, 2, var b)
         return None
-    Some((b[0] as Int << 8) | b[1] as Int)
+    Some(bytes.read_u16_be(b, 0))
 
 // The microcontroller type: 0 MAX32625, 1 MAX32660 or MAX32664.
 pub fn mcu_type<P: Max32664Port>(p: P) -> ?Int [hw]
@@ -602,11 +602,11 @@ pub fn samples_available<P: Max32664Port>(p: P) -> ?Int [hw]
 
 // A 24-bit count from three bytes, most significant first, at `off`.
 pub fn count24(b: DevBytes, off: Int) -> Int
-    (b[off] as Int << 16) | (b[off + 1] as Int << 8) | b[off + 2] as Int
+    bytes.read_u24_be(b, off)
 
 // A 16-bit value from two bytes, most significant first, at `off`.
 pub fn word16(b: DevBytes, off: Int) -> Int
-    (b[off] as Int << 8) | b[off + 1] as Int
+    bytes.read_u16_be(b, off)
 
 // The algorithm report in `b` at `off`; `ext` for the extended layout.
 pub fn report_of(b: DevBytes, off: Int, ext: Bool) -> Max32664Report
